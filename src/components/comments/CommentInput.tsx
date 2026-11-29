@@ -5,9 +5,10 @@ import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';
 import { toast } from 'sonner';
+import { Button } from '@/components/ui/button';
 import { ClientRating as Rating } from '@/components/ui/ClientRating';
-
 import { Textarea } from '@/components/ui/textarea';
+import { createCardComment, updateCardComment } from '@/services/card';
 
 import { CommentDto } from '@/types/Comment';
 
@@ -37,17 +38,11 @@ const CommentInput = ({
 
   const createMutation = useMutation(
     async (formData: FormState) => {
-      const response = await fetch('/api/comments/create', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          title: '',
-          cardId,
-        }),
+      return createCardComment({
+        ...formData,
+        title: '',
+        cardId,
       });
-      if (!response.ok) throw new Error('Failed to create comment.');
-      return response.json();
     },
     {
       onSuccess: () => {
@@ -60,17 +55,12 @@ const CommentInput = ({
   const updateMutation = useMutation(
     async (formData: FormState) => {
       if (!comment?.id) throw new Error('No comment ID provided for update.');
-      const response = await fetch(`/api/comments/update`, {
-        method: 'PUT',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          ...formData,
-          cardId,
-          commentId: comment.id,
-        }),
+      return updateCardComment({
+        ...formData,
+        cardId,
+        commentId: comment.id,
+        title: '',
       });
-      if (!response.ok) throw new Error('Failed to update comment.');
-      return response.json();
     },
     {
       onSuccess: () => {
@@ -165,9 +155,9 @@ const CommentForm = ({
         }
       />
 
-      <button
+      <Button
         disabled={submitting}
-        className='inline-flex h-9 items-center justify-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/40 disabled:opacity-50'
+        className='h-9 rounded-full px-5'
         type='submit'
       >
         {submitting
@@ -175,7 +165,7 @@ const CommentForm = ({
           : shouldUpdate
             ? t('Update')
             : t('Submit')}
-      </button>
+      </Button>
     </form>
   );
 };

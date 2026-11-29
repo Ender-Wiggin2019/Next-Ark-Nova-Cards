@@ -6,8 +6,7 @@ import Document, {
   Main,
   NextScript,
 } from 'next/document';
-
-import { Toaster } from '@/components/ui/sonner';
+import languageConfig from '../../next-i18next.config';
 
 interface CustomDocumentProps extends DocumentInitialProps {
   locale: string;
@@ -28,10 +27,18 @@ export default class CustomDocument extends Document<CustomDocumentProps> {
   render() {
     return (
       <Html lang={this.props.locale}>
-        <Head />
+        <Head>
+          {process.env.NEXT_PUBLIC_STATIC_SITE === '1' && (
+            <script
+              src='/site-language.js'
+              defer
+              data-locales={languageConfig.i18n.locales.join(',')}
+              data-default-locale={languageConfig.i18n.defaultLocale}
+            />
+          )}
+        </Head>
         <body>
           <Main />
-          <Toaster />
           <NextScript />
         </body>
       </Html>

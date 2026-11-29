@@ -15,6 +15,7 @@ import { AnimalCard as AnimalCardType } from '@/types/AnimalCard';
 import { CardType } from '@/types/Card';
 import { EndGameCard as EndGameCardType } from '@/types/EndGameCard';
 import { SponsorCard as SponsorCardType } from '@/types/SponsorCard';
+import { getAllCardIds } from '@/utils/GetAllCardIds';
 import { getAnimalCardModel } from '@/utils/GetAnimalCardModel';
 import { getCardById, getCardTypeById } from '@/utils/GetCardById';
 
@@ -99,16 +100,26 @@ export default function Page(
   );
 }
 
-export const getStaticProps: GetStaticProps<Props> = async ({ locale }) => ({
-  props: {
+export const getStaticProps: GetStaticProps<Props> = async ({ locale }) => {
+  const props = {
     ...(await serverSideTranslations(locale ?? 'zh-CN', ['common'])),
-  },
-  revalidate: 86400,
-});
+  };
 
-export async function getStaticPaths() {
+  // Keep the normal deployment's daily ISR behavior while making the static
+  // build a true SSG build with no runtime revalidation requirement.
+  if (process.env.NEXT_PUBLIC_STATIC_SITE === '1') return { props };
+  return { props, revalidate: 86400 };
+};
+
+export async function getStaticPaths({ locales = [] }: { locales?: string[] }) {
+  if (process.env.NEXT_PUBLIC_STATIC_SITE !== '1') {
+    return { paths: [], fallback: true };
+  }
+
   return {
-    paths: [],
-    fallback: true,
+    paths: locales.flatMap((locale) =>
+      getAllCardIds().map((id) => ({ params: { id }, locale })),
+    ),
+    fallback: false,
   };
 }

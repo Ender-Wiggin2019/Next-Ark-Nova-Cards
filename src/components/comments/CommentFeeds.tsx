@@ -2,6 +2,7 @@
 
 import dayjs from 'dayjs';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import { User } from 'lucide-react';
 import Image from 'next/image';
 import React from 'react';
 import { ClientRating as Rating } from '@/components/ui/ClientRating';
@@ -22,6 +23,8 @@ function Comment({
   idx: number;
   length: number;
 }) {
+  const imageUrl = comment.userinfo?.imageUrl;
+
   return (
     <li className='relative pb-6'>
       {idx !== length - 1 && (
@@ -31,16 +34,20 @@ function Comment({
         />
       )}
       <div className='relative flex items-start gap-3'>
-        <Image
-          src={
-            comment.userinfo.imageUrl ?? `/avatars/avatar_${(idx % 8) + 1}.png`
-          }
-          alt=''
-          width={40}
-          height={40}
-          className='h-10 w-10 shrink-0 rounded-full bg-muted ring-2 ring-border'
-          unoptimized
-        />
+        {imageUrl ? (
+          <Image
+            src={imageUrl}
+            alt=''
+            width={40}
+            height={40}
+            className='h-10 w-10 shrink-0 rounded-full bg-muted ring-2 ring-border'
+            unoptimized
+          />
+        ) : (
+          <span className='flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-muted text-muted-foreground ring-2 ring-border'>
+            <User className='h-5 w-5' aria-hidden='true' />
+          </span>
+        )}
         <div className='flex min-w-0 flex-1 flex-col gap-0.5'>
           <div className='flex items-center gap-2'>
             <b className='text-sm font-semibold text-foreground'>

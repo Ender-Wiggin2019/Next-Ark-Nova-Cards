@@ -21,6 +21,7 @@ export const useRatingTrigger = () => {
     await queryClient.prefetchQuery({
       queryKey: ['cardRatings'],
       queryFn: fetchCardRatings,
+      networkMode: 'always',
     });
   }, [queryClient]);
 

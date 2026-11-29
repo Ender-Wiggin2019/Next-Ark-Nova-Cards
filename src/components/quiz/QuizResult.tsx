@@ -1,13 +1,14 @@
-import { useUser } from '@clerk/nextjs';
 import { useQuery } from '@tanstack/react-query';
 import { Check, Share2 } from 'lucide-react';
 import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import React, { useState } from 'react';
 
+import { useRuntimeAuth } from '@/components/auth/RuntimeAuth';
 import { Comments } from '@/components/quiz/comments/Comments';
 import { PlayerArea } from '@/components/quiz/PlayerArea';
 import { ICardPickMemo, ICommentMemo } from '@/components/quiz/types';
+import { useRuntimeMode } from '@/components/runtime/RuntimeModeProvider';
 import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import {
@@ -19,39 +20,65 @@ import {
 } from '@/components/ui/carousel';
 import { Separator } from '@/components/ui/separator';
 import CardWrapper from '@/components/wrapper/CardWrapper';
-
-import { getQuizResult } from '@/services/quiz';
+import { isStaticSiteBuild } from '@/lib/runtime-mode';
+import {
+  getOfflineQuizSubmission,
+  getQuizResult,
+  hasOfflineQuizSetup,
+} from '@/services/quiz';
 import { TProjectSlotPosition } from '@/types/ProjectCard';
 import { GameConfig, IQuizComment } from '@/types/quiz';
-import { GameSetupGenerator } from '@/utils/setup';
+import { GameSetup, GameSetupGenerator } from '@/utils/setup';
 
 export type Props = {
   seed: string;
   gameConfig: GameConfig;
   isDailyQuiz: boolean;
+  archivedSetup?: GameSetup;
 };
 export const QuizResult: React.FC<Props> = ({
   seed,
   gameConfig,
   isDailyQuiz,
+  archivedSetup,
 }) => {
-  const { user } = useUser();
+  const { user } = useRuntimeAuth();
+  const { mode, isReady } = useRuntimeMode();
   const router = useRouter();
   const { t } = useTranslation('common');
   const [isCopied, setIsCopied] = useState(false);
   const gameSetupGenerator = new GameSetupGenerator(seed, gameConfig);
-  const setup = gameSetupGenerator.generateGameSetup();
+  const setup = archivedSetup ?? gameSetupGenerator.generateGameSetup();
 
   const mainPlayerIndex = setup.playersData.findIndex((p) => p.isMainPlayer);
 
-  const { data: resultFromAPI } = useQuery(
+  const {
+    data: resultFromAPI = [],
+    isError: isResultError,
+    refetch: refetchResult,
+  } = useQuery(
     ['quiz-result', seed],
     async () => {
       return await getQuizResult(seed);
     },
     {
-      refetchInterval: 30000 * 60,
+      enabled: isReady,
+      networkMode: 'always',
+      refetchInterval: mode === 'api' ? 30000 * 60 : false,
       initialData: [],
+    },
+  );
+
+  const { data: localSubmission } = useQuery(
+    ['quiz-local-submission', seed],
+    () => getOfflineQuizSubmission(seed),
+    {
+      enabled:
+        isReady &&
+        (mode === 'offline' ||
+          (isStaticSiteBuild && hasOfflineQuizSetup(seed))),
+      networkMode: 'always',
+      staleTime: Number.POSITIVE_INFINITY,
     },
   );
 
@@ -72,8 +99,13 @@ export const QuizResult: React.FC<Props> = ({
       }
     });
 
-    return { cardPick, total, userPick };
-  }, [user, resultFromAPI]);
+    return {
+      cardPick,
+      total,
+      userPick,
+      localPick: localSubmission?.cards ?? [],
+    };
+  }, [localSubmission?.cards, user, resultFromAPI]);
 
   const comments: ICommentMemo = React.useMemo(() => {
     const cardPickComments: Map<string, IQuizComment[]> = new Map();
@@ -125,6 +157,24 @@ export const QuizResult: React.FC<Props> = ({
           </div>
         </CardTitle>
       </CardHeader>
+
+      {isResultError && (
+        <div className='flex flex-col items-center gap-2 rounded-lg border border-destructive/30 bg-destructive/5 p-3 text-center'>
+          <p className='text-sm text-destructive' role='alert'>
+            {t('quiz.result_load_error', {
+              defaultValue: 'Quiz results could not be loaded.',
+            })}
+          </p>
+          <Button
+            type='button'
+            variant='outline'
+            size='sm'
+            onClick={() => refetchResult()}
+          >
+            {t('Retry', { defaultValue: 'Retry' })}
+          </Button>
+        </div>
+      )}
 
       <div className='flex flex-col gap-4'>
         <Carousel

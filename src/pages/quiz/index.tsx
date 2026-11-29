@@ -2,54 +2,52 @@
 'use client';
 
 import { GetStaticProps, InferGetStaticPropsType } from 'next';
+import { useRouter } from 'next/router';
 import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
+import { useState } from 'react';
 
 import Layout from '@/components/layout/Layout';
 import Seo from '@/components/Seo';
 import { Button } from '@/components/ui/button';
+import { createQuiz } from '@/services/quiz';
 
 import { CardSource } from '@/types/CardSource';
 
 export default function Page(
   _props: InferGetStaticPropsType<typeof getStaticProps>,
 ) {
-  // 处理表单提交
+  const router = useRouter();
+  const [isCreating, setIsCreating] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
   const handleSubmit = async () => {
-    // return;
+    setIsCreating(true);
+    setError(null);
+
     try {
-      const response = await fetch('/api/quiz/create', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
+      const result = await createQuiz({
+        gameConfig: {
+          cardSources: [
+            CardSource.BASE,
+            CardSource.MARINE_WORLD,
+            CardSource.PROMO,
+          ],
+          mapSources: [
+            CardSource.BASE,
+            CardSource.ALTERNATIVE,
+            CardSource.PROMO,
+          ],
+          mode: 'default',
+          players: 4,
         },
-        body: JSON.stringify({
-          gameConfig: {
-            cardSources: [
-              CardSource.BASE,
-              CardSource.MARINE_WORLD,
-              CardSource.PROMO,
-            ],
-            mapSources: [
-              CardSource.BASE,
-              CardSource.ALTERNATIVE,
-              CardSource.PROMO,
-            ],
-            mode: 'default',
-            players: 4,
-          },
-        }),
       });
-
-      if (!response.ok) {
-        throw new Error(`Error: ${response.status}`);
-      }
-
-      const result = await response.json();
-      console.log('Success:', result);
-
-      // 处理结果...
+      await router.push(`/daily-quiz?seed=${encodeURIComponent(result.seed)}`);
     } catch (error) {
-      console.error('An error occurred:', error);
+      setError(
+        error instanceof Error ? error.message : 'Failed to create quiz',
+      );
+    } finally {
+      setIsCreating(false);
     }
   };
 
@@ -61,9 +59,19 @@ export default function Page(
       />
 
       <div className='flex flex-col items-center px-3 py-8 md:px-6'>
-        <Button onClick={handleSubmit} variant='nature' size='lg'>
-          Submit Data
+        <Button
+          onClick={handleSubmit}
+          variant='nature'
+          size='lg'
+          disabled={isCreating}
+        >
+          {isCreating ? 'Creating…' : 'Create Quiz'}
         </Button>
+        {error && (
+          <p className='text-sm text-destructive' role='alert'>
+            {error}
+          </p>
+        )}
       </div>
     </Layout>
   );

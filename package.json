@@ -19,7 +19,8 @@
     "postbuild": "next-sitemap --config next-sitemap.config.js",
     "prepare": "husky install",
     "postinstall": "prisma generate",
-    "deploy": "vercel deploy --prod"
+    "deploy": "vercel deploy --prod",
+    "build:static": "node scripts/build-static.mjs"
   },
   "dependencies": {
     "@clerk/nextjs": "^5.2.1",
@@ -80,6 +81,7 @@
     "@testing-library/react": "^13.4.0",
     "@types/jest": "^30.0.0",
     "@types/lodash": "^4.14.197",
+    "@types/node": "18.19.39",
     "@types/react": "^18.2.5",
     "@types/react-dom": "18",
     "@types/react-html-parser": "^2.0.2",

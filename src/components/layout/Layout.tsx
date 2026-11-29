@@ -1,10 +1,15 @@
 // import { Analytics } from '@vercel/analytics/react';
 import React, { Suspense } from 'react';
-
 import { Header } from '@/components/layout/Header';
-import { QueryProvider } from '@/components/layout/QueryProvider';
+import OfflineDownload from '@/components/OfflineDownload';
+import { useRuntimeMode } from '@/components/runtime/RuntimeModeProvider';
+import { isStaticSiteBuild } from '@/lib/runtime-mode';
 
 export default function Layout({ children }: { children: React.ReactNode }) {
+  const { mode, isReady } = useRuntimeMode();
+  const showOfflineDownload =
+    isStaticSiteBuild && isReady && mode === 'offline';
+
   return (
     <>
       <div className="pointer-events-none fixed inset-0 select-none bg-[url('/svg/ark_nova_bg.svg')] bg-top bg-repeat dark:bg-[url('/grid.svg')]" />
@@ -17,16 +22,19 @@ export default function Layout({ children }: { children: React.ReactNode }) {
       </div>
 
       <Header />
-      <QueryProvider>
-        <div className='relative text-foreground'>
-          <main className='flex flex-col items-center'>
-            <div className='w-full sm:px-8 sm:md:max-w-3xl md:max-w-4xl lg:max-w-4xl xl:max-w-6xl'>
-              {children}
-            </div>
-          </main>
-          <Suspense>{/*<Footer />*/}</Suspense>
+      {showOfflineDownload && (
+        <div className='relative z-40 flex justify-end px-3 pt-2 sm:px-8'>
+          <OfflineDownload />
         </div>
-      </QueryProvider>
+      )}
+      <div className='relative text-foreground'>
+        <main className='flex flex-col items-center'>
+          <div className='w-full sm:px-8 sm:md:max-w-3xl md:max-w-4xl lg:max-w-4xl xl:max-w-6xl'>
+            {children}
+          </div>
+        </main>
+        <Suspense>{/*<Footer />*/}</Suspense>
+      </div>
       {/*<Analytics />*/}
     </>
   );

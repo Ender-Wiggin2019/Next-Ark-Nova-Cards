@@ -1,7 +1,7 @@
 import * as Dialog from '@radix-ui/react-dialog';
 import { m, useMotionTemplate, useMotionValue } from 'framer-motion';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import React from 'react';
 import { navigationItems } from '@/config/nav';
@@ -14,7 +14,7 @@ function NavItem({
   href: string;
   children: React.ReactNode;
 }) {
-  const isActive = usePathname() === href;
+  const isActive = useRouter().pathname === href;
   return (
     <li>
       <Link

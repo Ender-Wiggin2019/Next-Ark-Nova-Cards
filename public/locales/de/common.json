@@ -1,9 +1,38 @@
 {
+  "Retry": "Erneut versuchen",
+  "offlinePack": {
+    "download": "Offline-Paket laden",
+    "downloading": "{{percent}}% geladen",
+    "ready": "Offline verfügbar",
+    "retry": "Download fehlgeschlagen. Erneut versuchen",
+    "unsupported": "Dieser Browser unterstützt keine Offline-Pakete."
+  },
+  "runtimeMode": {
+    "offline": "Offline",
+    "api": "API",
+    "switchTo": {
+      "offline": "In den Offline-Modus wechseln",
+      "api": "In den API-Modus wechseln"
+    },
+    "apiUnavailable": "Die API ist auf dieser Bereitstellung nicht verfügbar.",
+    "persistenceUnavailable": "Dieser Browser konnte die Moduspräferenz nicht speichern.",
+    "readOnly": "API (nur lesen)",
+    "apiReadOnly": "Quiz-Einsendungen sind auf dieser API nicht verfügbar. Archivierte Daten können weiterhin angesehen werden.",
+    "offlineQuiz": "Deine Auswahl wird nur auf diesem Gerät gespeichert.",
+    "localChoice": "Deine gespeicherte Auswahl auf diesem Gerät",
+    "quizSaved": "Quizauswahl gespeichert"
+  },
   "Close": "Schließen",
   "Reset filters": "Filter zurücksetzen",
   "Open action card details": "Aktionskartendetails öffnen",
   "Open people sponsors page": "Personen-Sponsoren-Seite öffnen",
   "quiz": {
+    "missing_seed": "Wähle zuerst ein Quiz aus.",
+    "archive_missing": "Für dieses Quiz ist kein Aufbau archiviert. Der Aufbau wird aus dem Startwert erzeugt.",
+    "load_error": "Der Quizverlauf konnte nicht geladen werden.",
+    "result_load_error": "Die Ergebnisse konnten nicht geladen werden.",
+    "loading_archive": "Archivierter Aufbau wird geladen…",
+    "empty": "Noch keine Quiz",
     "share": "Teilen",
     "link_copied": "Link kopiert",
     "game_config": "Spielkonfiguration"

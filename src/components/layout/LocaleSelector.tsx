@@ -30,6 +30,13 @@ const LocaleSelector: React.FC<{
   const switchToLocale = useCallback(
     (locale: string) => {
       const path = router.asPath;
+      if (process.env.NEXT_PUBLIC_STATIC_SITE === '1') {
+        try {
+          localStorage.setItem('ark-nova-language', locale);
+        } catch {
+          // The router can still change language for this session.
+        }
+      }
 
       return router.push(path, path, { locale });
     },

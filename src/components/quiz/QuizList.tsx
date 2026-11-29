@@ -5,6 +5,8 @@ import React, { useState } from 'react';
 
 import { Quiz } from '@/components/quiz/Quiz';
 import { QuizInfo } from '@/components/quiz/QuizInfo';
+import { useRuntimeMode } from '@/components/runtime/RuntimeModeProvider';
+import { Button } from '@/components/ui/button';
 import { Card, CardHeader, CardTitle } from '@/components/ui/card';
 import {
   Pagination,
@@ -21,6 +23,7 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { fetchAllQuizzes } from '@/services/quiz';
 
 import { GameMode, IQuizData } from '@/types/quiz';
+import { GameSetup } from '@/utils/setup';
 
 const ITEMS_PER_PAGE = 5;
 
@@ -62,15 +65,18 @@ const QuizSkeleton: React.FC = () => {
 
 export const QuizList: React.FC<{ mode: GameMode }> = ({ mode }) => {
   const { t } = useTranslation('common');
+  const { isReady } = useRuntimeMode();
   const shouldFetchRatings = true;
   const [currentPage, setCurrentPage] = useState(1);
-  const { data: allQuizsData, isLoading } = useQuery(
-    ['allQuizs'],
-    fetchAllQuizzes,
-    {
-      enabled: shouldFetchRatings,
-    },
-  );
+  const {
+    data: allQuizsData,
+    isLoading,
+    isError,
+    refetch,
+  } = useQuery(['allQuizs'], fetchAllQuizzes, {
+    enabled: shouldFetchRatings && isReady,
+    networkMode: 'always',
+  });
 
   const filteredQuizzes =
     allQuizsData?.filter((q: IQuizData) => q.gameconfig.mode === mode) || [];
@@ -202,9 +208,29 @@ export const QuizList: React.FC<{ mode: GameMode }> = ({ mode }) => {
     return items;
   };
 
+  if (isError) {
+    return (
+      <Card className='border-border/80 bg-gradient-to-br from-card/90 to-secondary/50 p-6 text-center'>
+        <p className='text-sm text-destructive' role='alert'>
+          {t('quiz.load_error', {
+            defaultValue: 'Quiz history could not be loaded.',
+          })}
+        </p>
+        <Button
+          type='button'
+          variant='outline'
+          className='mt-4'
+          onClick={() => refetch()}
+        >
+          {t('Retry', { defaultValue: 'Retry' })}
+        </Button>
+      </Card>
+    );
+  }
+
   return (
     <div>
-      {isLoading ? (
+      {!isReady || isLoading ? (
         <>
           <QuizSkeleton />
           <Separator orientation='horizontal' className='my-2' />
@@ -226,6 +252,7 @@ export const QuizList: React.FC<{ mode: GameMode }> = ({ mode }) => {
               seed={todayQuiz.seed}
               gameConfig={todayQuiz.gameconfig}
               isDailyQuiz={true}
+              archivedSetup={todayQuiz.setup as unknown as GameSetup}
               header={
                 t('quiz.today') +
                 ' Day ' +
@@ -247,7 +274,7 @@ export const QuizList: React.FC<{ mode: GameMode }> = ({ mode }) => {
             {currentQuizzes.length > 0 ? (
               currentQuizzes.map((quiz: IQuizData, index: number) => (
                 <QuizInfo
-                  key={quiz.id}
+                  key={quiz.seed}
                   {...quiz}
                   idx={index}
                   day={filteredQuizzes.length - (startIndex + index)}

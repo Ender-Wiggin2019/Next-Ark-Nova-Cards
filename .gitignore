@@ -10,6 +10,7 @@
 
 # next.js
 /.next/
+/.next-static/
 /out/
 
 # production
@@ -44,3 +45,7 @@ sitemap-*.xml
 /public/images/cards/
 /public/locales/en/common.missing.json
 /public/img/icons.psd
+
+/.wrangler/
+
+/wrangler.hybrid.jsonc

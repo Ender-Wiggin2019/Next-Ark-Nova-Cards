@@ -1,4 +1,27 @@
 {
+  "Retry": "Yeniden dene",
+  "offlinePack": {
+    "download": "Çevrimdışı paketi indir",
+    "downloading": "%{{percent}} indirildi",
+    "ready": "Çevrimdışı kullanılabilir",
+    "retry": "İndirme başarısız. Tekrar dene",
+    "unsupported": "Bu tarayıcı çevrimdışı indirmeyi desteklemiyor."
+  },
+  "runtimeMode": {
+    "offline": "Çevrimdışı",
+    "api": "API",
+    "switchTo": {
+      "offline": "Çevrimdışı moda geç",
+      "api": "API moduna geç"
+    },
+    "apiUnavailable": "API bu dağıtımda kullanılamıyor.",
+    "persistenceUnavailable": "Bu tarayıcı mod tercihini kaydedemedi.",
+    "readOnly": "API (salt okunur)",
+    "apiReadOnly": "Bu API'de quiz gönderimleri kullanılamıyor. Arşivlenmiş verileri görüntüleyebilirsiniz.",
+    "offlineQuiz": "Seçimin yalnızca bu cihazda kaydedilir.",
+    "localChoice": "Bu cihazdaki kayıtlı seçimin",
+    "quizSaved": "Quiz seçimi kaydedildi"
+  },
   "Sponsor": "Sponsorlar",
   "Cards": "Kartlar",
   "Association": "Dernek",
@@ -9,6 +32,12 @@
   "Open action card details": "Aksiyon kartı ayrıntılarını aç",
   "Open people sponsors page": "Kişi sponsorları sayfasını aç",
   "quiz": {
+    "missing_seed": "Önce bir test seçin.",
+    "archive_missing": "Bu testin arşivlenmiş kurulumu yok. Kurulum test tohumundan oluşturuldu.",
+    "load_error": "Test geçmişi yüklenemedi.",
+    "result_load_error": "Test sonuçları yüklenemedi.",
+    "loading_archive": "Arşivlenmiş kurulum yükleniyor…",
+    "empty": "Henüz test yok",
     "today": "Günlük Bilgi Yarışması",
     "result": "İstatistikler",
     "random": "Rastgele Bilgi Yarışması",

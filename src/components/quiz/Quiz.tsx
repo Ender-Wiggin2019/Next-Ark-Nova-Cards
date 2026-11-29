@@ -23,24 +23,26 @@ import { Separator } from '@/components/ui/separator';
 import CardWrapper from '@/components/wrapper/CardWrapper';
 import { TProjectSlotPosition } from '@/types/ProjectCard';
 import { GameConfig } from '@/types/quiz';
-import { GameSetupGenerator } from '@/utils/setup';
+import { GameSetup, GameSetupGenerator } from '@/utils/setup';
 
 export type Props = {
   seed: string;
   gameConfig: GameConfig;
   isDailyQuiz: boolean;
   header?: string;
+  archivedSetup?: GameSetup;
 };
 export const Quiz: React.FC<Props> = ({
   seed,
   gameConfig,
   isDailyQuiz,
   header,
+  archivedSetup,
 }) => {
   const { t } = useTranslation('common');
   const [isCopied, setIsCopied] = useState(false);
   const gameSetupGenerator = new GameSetupGenerator(seed, gameConfig);
-  const setup = gameSetupGenerator.generateGameSetup();
+  const setup = archivedSetup ?? gameSetupGenerator.generateGameSetup();
 
   const mainPlayerIndex = setup.playersData.findIndex((p) => p.isMainPlayer);
 

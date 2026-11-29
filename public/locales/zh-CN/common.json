@@ -1,4 +1,27 @@
 {
+  "Retry": "重试",
+  "offlinePack": {
+    "download": "下载离线包",
+    "downloading": "已下载 {{percent}}%",
+    "ready": "已可离线使用",
+    "retry": "下载失败，重试",
+    "unsupported": "当前浏览器无法下载离线包。"
+  },
+  "runtimeMode": {
+    "offline": "离线",
+    "api": "API",
+    "switchTo": {
+      "offline": "切换到离线模式",
+      "api": "切换到 API 模式"
+    },
+    "apiUnavailable": "当前部署无法使用 API。",
+    "persistenceUnavailable": "当前浏览器无法保存模式偏好。",
+    "readOnly": "API（只读）",
+    "apiReadOnly": "当前 API 不支持提交题目，但仍可浏览历史数据。",
+    "offlineQuiz": "你的选择仅保存在此设备上。",
+    "localChoice": "此设备上保存的选择",
+    "quizSaved": "题目选择已保存"
+  },
   "optional": "可选",
   "Sponsor": "赞助",
   "Cards": "卡牌",
@@ -11,6 +34,12 @@
   "Open people sponsors page": "打开人物赞助卡页面",
   "Fan Made": "史前纪元",
   "quiz": {
+    "missing_seed": "请先选择一道挑战题。",
+    "archive_missing": "这道题没有存档，当前展示根据题目种子生成的开局。",
+    "load_error": "挑战记录加载失败。",
+    "result_load_error": "答题结果加载失败。",
+    "loading_archive": "正在读取历史开局…",
+    "empty": "暂无挑战",
     "today": "每日题目",
     "result": "统计数据",
     "random": "随机题目",

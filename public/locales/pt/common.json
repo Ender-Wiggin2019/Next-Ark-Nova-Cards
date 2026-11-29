@@ -1,4 +1,27 @@
 {
+  "Retry": "Tentar novamente",
+  "offlinePack": {
+    "download": "Baixar pacote offline",
+    "downloading": "{{percent}}% baixado",
+    "ready": "Disponível offline",
+    "retry": "Falha no download. Tentar novamente",
+    "unsupported": "Este navegador não permite baixar o pacote offline."
+  },
+  "runtimeMode": {
+    "offline": "Offline",
+    "api": "API",
+    "switchTo": {
+      "offline": "Mudar para o modo offline",
+      "api": "Mudar para o modo API"
+    },
+    "apiUnavailable": "A API não está disponível nesta implantação.",
+    "persistenceUnavailable": "Este navegador não conseguiu salvar a preferência de modo.",
+    "readOnly": "API (somente leitura)",
+    "apiReadOnly": "O envio de quizzes não está disponível nesta API. Ainda é possível consultar os dados arquivados.",
+    "offlineQuiz": "Sua escolha fica salva somente neste dispositivo.",
+    "localChoice": "Sua escolha salva neste dispositivo",
+    "quizSaved": "Escolha do quiz salva"
+  },
   "Sponsor": "Patrocinadores",
   "Cards": "Cartas",
   "Association": "Associação",
@@ -9,6 +32,12 @@
   "Open action card details": "Abrir detalhes da carta de ação",
   "Open people sponsors page": "Abrir página de patrocinadores de pessoas",
   "quiz": {
+    "missing_seed": "Escolha um desafio para abrir.",
+    "archive_missing": "Este desafio não tem uma preparação arquivada. A preparação foi gerada a partir da semente.",
+    "load_error": "Não foi possível carregar o histórico.",
+    "result_load_error": "Não foi possível carregar os resultados.",
+    "loading_archive": "A carregar a preparação arquivada…",
+    "empty": "Ainda não há desafios",
     "today": "Quiz Diário",
     "result": "Estatísticas",
     "random": "Quiz Aleatório",

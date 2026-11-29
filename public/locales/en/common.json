@@ -1,4 +1,27 @@
 {
+  "Retry": "Retry",
+  "offlinePack": {
+    "download": "Download offline pack",
+    "downloading": "Downloading {{percent}}%",
+    "ready": "Available offline",
+    "retry": "Download failed. Retry",
+    "unsupported": "Offline downloads are unavailable in this browser."
+  },
+  "runtimeMode": {
+    "offline": "Offline",
+    "api": "API",
+    "switchTo": {
+      "offline": "Switch to offline mode",
+      "api": "Switch to API mode"
+    },
+    "apiUnavailable": "The API is unavailable on this deployment.",
+    "persistenceUnavailable": "This browser could not save the mode preference.",
+    "readOnly": "API (read-only)",
+    "apiReadOnly": "Quiz submissions are unavailable on this API. You can still browse archived data.",
+    "offlineQuiz": "Your choice is saved only on this device.",
+    "localChoice": "Your saved choice on this device",
+    "quizSaved": "Quiz choice saved"
+  },
   "optional": "optional",
   "Sponsor": "Sponsors",
   "Cards": "Cards",
@@ -10,6 +33,12 @@
   "Open action card details": "Open action card details",
   "Open people sponsors page": "Open people sponsors page",
   "quiz": {
+    "missing_seed": "Choose a quiz to open.",
+    "archive_missing": "This quiz has no archived setup. Showing the setup generated from its seed.",
+    "load_error": "Could not load quiz history.",
+    "result_load_error": "Could not load quiz results.",
+    "loading_archive": "Loading the archived setup…",
+    "empty": "No quizzes yet",
     "today": "Daily Quiz",
     "result": "Statistics",
     "random": "Random Quiz",

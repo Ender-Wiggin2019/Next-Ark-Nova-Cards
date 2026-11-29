@@ -9,7 +9,7 @@ export const NUMBER_MAP = 2;
 export const NUMBER_FINAL_SCORING = 2;
 export const NUMBER_CONSERVATION = 3;
 export const NUMBER_DISPLAY = 6;
-interface SetUp {
+export interface GameSetup {
   playersData: IPlayerData[];
   conservations: string[];
   display?: string[];
@@ -105,7 +105,7 @@ export class GameSetupGenerator {
     return this.distributeCards(ids, singleSize);
   }
 
-  private generateSetUp(): SetUp {
+  private generateSetUp(): GameSetup {
     const maps = this.generateSetUpMaps();
     const actionCards = this.generateActionCards();
     const finalScoring = this.generateSetUpFinalScoring();
@@ -182,7 +182,7 @@ export class GameSetupGenerator {
   }
 
   // 公开方法，用于生成游戏设置
-  public generateGameSetup(): SetUp {
+  public generateGameSetup(): GameSetup {
     return this.generateSetUp();
   }
 }

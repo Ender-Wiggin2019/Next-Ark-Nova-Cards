@@ -10,4 +10,6 @@ export type ICardPickMemo = {
   cardPick: Map<string, number>;
   total: number;
   userPick: string[];
+  /** A same-device offline choice, intentionally excluded from live totals. */
+  localPick: string[];
 };
