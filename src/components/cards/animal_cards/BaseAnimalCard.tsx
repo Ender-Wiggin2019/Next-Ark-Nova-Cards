@@ -1,5 +1,6 @@
 // AnimalCard.tsx
 
+import { useEquippedEdition } from '@masadora/react';
 import { Sparkle } from 'lucide-react';
 import Image from 'next/image';
 import { useTranslation } from 'next-i18next';
@@ -15,21 +16,46 @@ import ReefEffect from '@/components/icons/marine_world/ReefEffect';
 import WaveIcon from '@/components/icons/marine_world/WaveIcon';
 import Tag from '@/components/icons/Tag';
 import AnimalCardWrapper from '@/components/wrapper/AnimalWrapper';
+import { getArkNovaAltArtUrl } from '@/lib/masadora/config';
 import { cn } from '@/lib/utils';
 
 import { AnimalCard as AnimalCardType } from '@/types/AnimalCard';
 import { CardSource } from '@/types/CardSource';
 import { KeyWord } from '@/types/KeyWords';
 
-interface AnimalCardProps {
-  animal: AnimalCardType;
-  // showLink: boolean;
+export interface AnimalAltArtOverride {
+  url: string;
+  finish: string;
+  isFullArt?: boolean;
 }
 
-export const BaseAnimalCard: React.FC<AnimalCardProps> = ({ animal }) => {
-  const { t } = useTranslation('common');
+interface AnimalCardProps {
+  animal: AnimalCardType;
+  /** Optional explicit alt art override (used inside Pack Opening & Collector Binder). Pass `null` to force original art. */
+  altArt?: AnimalAltArtOverride | null;
+}
 
-  if (animal.directUseImage && animal.image) {
+export const BaseAnimalCard: React.FC<AnimalCardProps> = ({
+  animal,
+  altArt,
+}) => {
+  const { t } = useTranslation('common');
+  const equipped = useEquippedEdition(animal.id);
+
+  const activeAltArt: AnimalAltArtOverride | null =
+    altArt !== undefined
+      ? altArt
+      : equipped
+        ? {
+            url: getArkNovaAltArtUrl(animal.id, 'display'),
+            finish: equipped.finish,
+            isFullArt: equipped.finish === 'full-art',
+          }
+        : null;
+
+  const isFullArt = Boolean(activeAltArt?.isFullArt);
+
+  if (animal.directUseImage && animal.image && !activeAltArt) {
     return (
       <AnimalCardWrapper id={animal.id}>
         <Image
@@ -47,11 +73,42 @@ export const BaseAnimalCard: React.FC<AnimalCardProps> = ({ animal }) => {
   if (animal.reputation !== undefined) dataSize += 1;
   if (animal.conservationPoint !== undefined) dataSize += 1;
 
+  const topStyle: React.CSSProperties | undefined =
+    activeAltArt && !isFullArt
+      ? {
+          backgroundImage: `url("${activeAltArt.url}")`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center 25%',
+        }
+      : isFullArt
+        ? { backgroundImage: 'none', backgroundColor: 'transparent' }
+        : undefined;
+
   return (
-    <>
+    <div
+      className={cn(
+        activeAltArt && 'ark-alt-card-host',
+        isFullArt && 'ark-full-art-card',
+        activeAltArt?.finish === 'foil' && 'ark-foil-card',
+      )}
+      data-masadora-finish={activeAltArt?.finish}
+    >
       <AnimalCardWrapper id={animal.id}>
-        <div className='ark-card-top'>
-          {animal.image && (
+        {isFullArt && activeAltArt ? (
+          <>
+            <img
+              src={activeAltArt.url}
+              alt={t(animal.name)}
+              className='ark-full-art-bg'
+              draggable={false}
+              decoding='async'
+            />
+            <div className='ark-full-art-scrim' aria-hidden='true' />
+          </>
+        ) : null}
+
+        <div className='ark-card-top' style={topStyle}>
+          {!activeAltArt && animal.image && (
             <Image
               src={animal.image}
               alt='animal Image'
@@ -60,9 +117,7 @@ export const BaseAnimalCard: React.FC<AnimalCardProps> = ({ animal }) => {
               className='absolute h-3/5 rounded-md object-cover'
             />
           )}
-          {/*<div className='absolute bg-blue-500 w-full h-1/2 z-0'></div>*/}
           {animal.abilities?.map((ability, index) =>
-            // TODO: refactor this to use Ability component
             ability.keyword === KeyWord.CONSTRICTION ? (
               <Constriction key={index} />
             ) : ability.keyword === KeyWord.HYPNOSIS ? (
@@ -172,6 +227,6 @@ export const BaseAnimalCard: React.FC<AnimalCardProps> = ({ animal }) => {
           )}
         </div>
       </AnimalCardWrapper>
-    </>
+    </div>
   );
 };

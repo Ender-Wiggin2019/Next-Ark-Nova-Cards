@@ -1,4 +1,9 @@
 {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+  "4": "4",
+  "5": "5",
   "Sponsor": "Sponsorlar",
   "Cards": "Kartlar",
   "Association": "Dernek",
@@ -207,11 +212,6 @@
   "Inventive: Bear": "Yaratıcı: Ayı",
   "Inventive: Primary": "Yaratıcı: Primat",
   "Lion": "Aslan",
-  "1": "1",
-  "2": "2",
-  "3": "3",
-  "4": "4",
-  "5": "5",
   "Placeholder": "Yer Tutucu",
   "Animal Card": "Hayvan Kartı",
   "Sponsor Card": "Sponsor Kartı",
@@ -522,7 +522,6 @@
   "ARCADE": "ARKAD",
   "Digging": "Kazma",
   "PROMOTION TEAM": "TANITIM EKİBİ",
-
   "sort": {
     "ID_ASC": "ID",
     "ID_DESC": "ID",
@@ -540,7 +539,8 @@
     "maps": "Haritalar",
     "endgames": "Final Puanlama",
     "random_quiz": "Rastgele Bilgi Yarışması",
-    "daily_quiz": "Günlük Bilgi Yarışması"
+    "daily_quiz": "Günlük Bilgi Yarışması",
+    "packs": "Alt-Art Paketleri"
   },
   "comment": {
     "login_to_comment": "yorum yapmak için giriş yapın",
@@ -594,7 +594,6 @@
   "maps": {
     "alternative_title": "Artık BGA'da alternatif haritalar var!",
     "alternative_desc": "Daha fazla bilgi için <1>gönderiye</1> bakın. Artık orijinal ve alternatif haritalar arasında geçiş yapabilirsiniz.",
-
     "name1": "Gözlem Kulesi",
     "name2": "Açık Alanlar",
     "name3": "Gümüş Göl",

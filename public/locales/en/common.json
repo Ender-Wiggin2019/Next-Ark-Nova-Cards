@@ -1,4 +1,9 @@
 {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+  "4": "4",
+  "5": "5",
   "optional": "optional",
   "Sponsor": "Sponsors",
   "Cards": "Cards",
@@ -69,7 +74,6 @@
     "determination_description": "After finishing this action, you take 1 other action {ActionCard} .",
     "peacocking_description": "You may place a Large Bird Aviary {LargeBirdAviary} for free, if possible.",
     "petting_zoo_animal_description": "Gain {Appeal-3} for each Petting Zoo Animal icon in your zoo.",
-
     "mark_description": "After finishing this action, mark 1 Animal card in the display.",
     "trade_description": "You may trade exactly 1 {XToken} -Marker for {Money-5} or vice versa.",
     "sea_animal_magnet_description": "Add all cards with the {SeaAnimalTag} icon from the display to your hand.",
@@ -213,11 +217,6 @@
   "Inventive: Bear": "Inventive: Bear",
   "Inventive: Primary": "Inventive: Primary",
   "Lion": "Lion",
-  "1": "1",
-  "2": "2",
-  "3": "3",
-  "4": "4",
-  "5": "5",
   "Placeholder": "Placeholder",
   "Animal Card": "Animal Card",
   "Sponsor Card": "Sponsor Card",
@@ -529,7 +528,6 @@
   "ARCADE": "ARCADE",
   "Digging": "Digging",
   "PROMOTION TEAM": "PROMOTION TEAM",
-
   "sort": {
     "ID_ASC": "ID",
     "ID_DESC": "ID",
@@ -549,7 +547,8 @@
     "maps": "Maps",
     "endgames": "Final Scoring",
     "random_quiz": "Random Quiz",
-    "daily_quiz": "Daily Quiz"
+    "daily_quiz": "Daily Quiz",
+    "packs": "Alt-Art Packs"
   },
   "comment": {
     "login_to_comment": "login to comment",
@@ -604,7 +603,6 @@
   "maps": {
     "alternative_title": "Now BGA has alternative maps!",
     "alternative_desc": "Check the <1>post</1> for more information. You can now switch between the original and alternative maps.",
-
     "name1": "Observation Tower",
     "name2": "Outdoor Areas",
     "name3": "Silver Lake",

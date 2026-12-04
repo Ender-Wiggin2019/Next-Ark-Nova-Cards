@@ -68,7 +68,11 @@
     "tailwind-merge": "^1.13.2",
     "tailwindcss-animate": "^1.0.6",
     "uuid": "^10.0.0",
-    "zod": "^3.22.0"
+    "zod": "^3.22.0",
+    "@masadora/core": "file:./vendor/masadora/masadora-core-0.1.0.tgz",
+    "@masadora/engine": "file:./vendor/masadora/masadora-engine-0.1.0.tgz",
+    "@masadora/storage": "file:./vendor/masadora/masadora-storage-0.1.0.tgz",
+    "@masadora/react": "file:./vendor/masadora/masadora-react-0.1.0.tgz"
   },
   "devDependencies": {
     "@biomejs/biome": "2.0.6",
@@ -102,5 +106,13 @@
     "**/*.{js,jsx,ts,tsx}": ["biome check --write --diagnostic-level=error"],
     "**/*.{json,css,scss,md,webmanifest}": ["./scripts/format-staged.sh"]
   },
-  "packageManager": "pnpm@9.0.0"
+  "packageManager": "pnpm@9.0.0",
+  "pnpm": {
+    "overrides": {
+      "@masadora/core": "file:./vendor/masadora/masadora-core-0.1.0.tgz",
+      "@masadora/engine": "file:./vendor/masadora/masadora-engine-0.1.0.tgz",
+      "@masadora/storage": "file:./vendor/masadora/masadora-storage-0.1.0.tgz",
+      "@masadora/react": "file:./vendor/masadora/masadora-react-0.1.0.tgz"
+    }
+  }
 }

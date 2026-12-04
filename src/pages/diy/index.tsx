@@ -171,7 +171,10 @@ export default function Page(
         <div className='flex w-full flex-col items-center md:sticky md:top-24 md:w-auto md:shrink-0'>
           <div className='diy-card-stage flex items-center justify-center rounded-2xl bg-card/60 p-4 shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur-sm dark:ring-white/10 sm:p-5'>
             <div ref={downloadRef} className='relative inline-block'>
-              <BaseAnimalCard animal={valuesToAnimalCard(diyAnimalCard)} />
+              <BaseAnimalCard
+                animal={valuesToAnimalCard(diyAnimalCard)}
+                altArt={null}
+              />
             </div>
           </div>
         </div>

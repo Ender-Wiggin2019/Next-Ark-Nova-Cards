@@ -1,4 +1,9 @@
 {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+  "4": "4",
+  "5": "5",
   "Close": "Schließen",
   "Reset filters": "Filter zurücksetzen",
   "Open action card details": "Aktionskartendetails öffnen",
@@ -56,7 +61,6 @@
     "determination_description": "Führe im Anschluss eine weitere Aktion {ActionCard} aus.",
     "peacocking_description": "Du darfst, falls möglich, eine kostenlose Grossvogelvoliere {LargeBirdAviary} platzieren.",
     "petting_zoo_animal_description": "Erhalte für jedes Streicheltier-Symbol in deinem Zoo {Appeal-3} .",
-
     "mark_description": "Markiere im Anschluss 1 Tierkarte in der Auslage.",
     "trade_description": "Du darfst genau 1 {XToken} -Marker gegen {Money-5} tauschen oder umgekehrt.",
     "sea_animal_magnet_description": "Nimm alle Karten mit {SeaAnimalTag} -Symbol aus der Auslage auf die Hand.",
@@ -192,11 +196,6 @@
   "Inventive: Bear": "Trickreich",
   "Inventive: Primary": "Trickreich",
   "Lion": "Löwe",
-  "1": "1",
-  "2": "2",
-  "3": "3",
-  "4": "4",
-  "5": "5",
   "Placeholder": "Platzhalter",
   "Animal": "Tier",
   "Sponsor": "Sponsor",
@@ -508,7 +507,6 @@
   "RECONSTRUCTION": "Umbaumassnahmen",
   "ARCADE": "Spielhalle",
   "Digging": "Wühlen",
-
   "sort": {
     "ID_ASC": "ID",
     "ID_DESC": "ID",
@@ -523,7 +521,8 @@
     "about": "Über",
     "diy": "Kartenkonfigurator",
     "maps": "Zoopläne",
-    "endgames": "Endwertungskarten"
+    "endgames": "Endwertungskarten",
+    "packs": "Alt-Art Packs"
   },
   "comment": {
     "login_to_comment": "Einloggen zum Kommentieren"

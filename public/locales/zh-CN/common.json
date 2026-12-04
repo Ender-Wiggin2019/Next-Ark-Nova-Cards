@@ -1,4 +1,9 @@
 {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+  "4": "4",
+  "5": "5",
   "optional": "可选",
   "Sponsor": "赞助",
   "Cards": "卡牌",
@@ -218,11 +223,6 @@
   "Inventive: Bear": "创造力: 熊",
   "Inventive: Primary": "创造力: 灵长类",
   "Lion": "狮子",
-  "1": "1",
-  "2": "2",
-  "3": "3",
-  "4": "4",
-  "5": "5",
   "Placeholder": "Placeholder",
   "Animal Card": "动物",
   "Sponsor Card": "赞助商",
@@ -553,7 +553,8 @@
     "maps": "地图",
     "endgames": "终局计分",
     "random_quiz": "随机题目",
-    "daily_quiz": "每日挑战"
+    "daily_quiz": "每日挑战",
+    "packs": "异画卡包"
   },
   "comment": {
     "login_to_comment": "登录后评论",
@@ -608,7 +609,6 @@
   "maps": {
     "alternative_title": "BGA现在推出了全新替换地图!",
     "alternative_desc": "详情可以查看<1>这篇贴子</1>。现在可以通过点击右侧按钮切换地图模式。",
-
     "name1": "观测塔",
     "name2": "户外营地",
     "name3": "银湖",

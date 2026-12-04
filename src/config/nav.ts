@@ -1,5 +1,6 @@
 export const navigationItems = [
   { href: '/', text: 'nav.home' },
+  { href: '/packs', text: 'nav.packs' },
   { href: '/maps', text: 'nav.maps' },
   { href: '/cards', text: 'nav.cards' },
   { href: '/actions', text: 'nav.actions' },

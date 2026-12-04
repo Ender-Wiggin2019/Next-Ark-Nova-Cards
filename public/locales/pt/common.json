@@ -1,4 +1,9 @@
 {
+  "1": "1",
+  "2": "2",
+  "3": "3",
+  "4": "4",
+  "5": "5",
   "Sponsor": "Patrocinadores",
   "Cards": "Cartas",
   "Association": "Associação",
@@ -207,11 +212,6 @@
   "Inventive: Bear": "Inventivo: Urso",
   "Inventive: Primary": "Inventivo: Primário",
   "Lion": "Leão",
-  "1": "1",
-  "2": "2",
-  "3": "3",
-  "4": "4",
-  "5": "5",
   "Placeholder": "Espaço Reservado",
   "Animal Card": "Carta de Animal",
   "Sponsor Card": "Carta de Patrocinador",
@@ -539,7 +539,8 @@
     "maps": "Mapas",
     "endgames": "Pontuação Final",
     "random_quiz": "Quiz Aleatório",
-    "daily_quiz": "Quiz Diário"
+    "daily_quiz": "Quiz Diário",
+    "packs": "Pacotes Alt-Art"
   },
   "comment": {
     "login_to_comment": "faça login para comentar",

@@ -260,6 +260,77 @@ html.dark {
   height: 50px;
 }
 
+/* Masadora Alt-Art Full-Bleed & Foil Card Integration */
+.ark-alt-card-host {
+  position: relative;
+  display: inline-block;
+}
+
+.ark-full-art-card .ark-card.zoo-card .ark-card-wrapper {
+  position: relative;
+  overflow: hidden;
+  background: #0d1613 !important;
+}
+
+.ark-full-art-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.ark-full-art-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(6, 12, 10, 0.16) 0%,
+    rgba(6, 12, 10, 0.04) 44%,
+    rgba(6, 12, 10, 0.72) 66%,
+    rgba(6, 12, 10, 0.9) 100%
+  );
+}
+
+.ark-full-art-card .ark-card.zoo-card .ark-card-top,
+.ark-full-art-card .ark-card.zoo-card .ark-card-middle,
+.ark-full-art-card .ark-card.zoo-card .ark-card-bottom {
+  position: relative;
+  z-index: 2;
+  background: transparent !important;
+}
+
+.ark-full-art-card .ark-card.zoo-card .ark-card-title,
+.ark-full-art-card .ark-card.zoo-card .ark-card-subtitle,
+.ark-full-art-card .ark-card.zoo-card .ark-card-number,
+.ark-full-art-card .ark-card.zoo-card .animal-ability,
+.ark-full-art-card .ark-card.zoo-card .animal-ability * {
+  color: #f8f5ec !important;
+  text-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.92),
+    0 0 12px rgba(0, 0, 0, 0.75);
+}
+
+.ark-full-art-card .ark-card.zoo-card .ark-card-title-wrapper {
+  background: linear-gradient(
+    90deg,
+    rgba(14, 24, 19, 0.78),
+    rgba(14, 24, 19, 0.56)
+  ) !important;
+  border-color: rgba(243, 200, 100, 0.65) !important;
+  backdrop-filter: blur(4px);
+}
+
+.ark-alt-card-host.ark-foil-card .ark-card.zoo-card .ark-card-wrapper {
+  box-shadow:
+    0 0 0 2px rgba(240, 184, 76, 0.75),
+    0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
 .sponsor-title {
   background: #006999;
   background: linear-gradient(90deg, #6596c0, #006999 50%, #6596c0);

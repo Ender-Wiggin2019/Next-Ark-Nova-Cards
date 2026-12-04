@@ -4,6 +4,12 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
+overrides:
+  '@masadora/core': file:./vendor/masadora/masadora-core-0.1.0.tgz
+  '@masadora/engine': file:./vendor/masadora/masadora-engine-0.1.0.tgz
+  '@masadora/storage': file:./vendor/masadora/masadora-storage-0.1.0.tgz
+  '@masadora/react': file:./vendor/masadora/masadora-react-0.1.0.tgz
+
 importers:
 
   .:
@@ -14,6 +20,18 @@ importers:
       '@hookform/resolvers':
         specifier: ^3.2.0
         version: 3.2.0(react-hook-form@7.45.4(react@18.2.0))
+      '@masadora/core':
+        specifier: file:vendor/masadora/masadora-core-0.1.0.tgz
+        version: file:vendor/masadora/masadora-core-0.1.0.tgz
+      '@masadora/engine':
+        specifier: file:vendor/masadora/masadora-engine-0.1.0.tgz
+        version: file:vendor/masadora/masadora-engine-0.1.0.tgz
+      '@masadora/react':
+        specifier: file:vendor/masadora/masadora-react-0.1.0.tgz
+        version: file:vendor/masadora/masadora-react-0.1.0.tgz(react-dom@18.2.0(react@18.2.0))(react@18.2.0)
+      '@masadora/storage':
+        specifier: file:vendor/masadora/masadora-storage-0.1.0.tgz
+        version: file:vendor/masadora/masadora-storage-0.1.0.tgz
       '@prisma/client':
         specifier: ^5.1.1
         version: 5.1.1(prisma@5.1.1)
@@ -1329,6 +1347,25 @@ packages:
 
   '@jridgewell/trace-mapping@0.3.9':
     resolution: {integrity: sha512-3Belt6tdc8bPgAtbcmdtNJlirVoTmEb5e2gC94PnkwEW9jI6CAHUeoG85tjWP5WquqfavoMtMwiG4P926ZKKuQ==}
+
+  '@masadora/core@file:vendor/masadora/masadora-core-0.1.0.tgz':
+    resolution: {integrity: sha512-NHGTKlSDzLUXm/biQY/bXfTvrAfoIxFqjxKzjb+2qgwGKIqcni/dPO5CbNvkvQCDMsoBFV9cqtAniuSMw505qA==, tarball: file:vendor/masadora/masadora-core-0.1.0.tgz}
+    version: 0.1.0
+
+  '@masadora/engine@file:vendor/masadora/masadora-engine-0.1.0.tgz':
+    resolution: {integrity: sha512-AAcxzDkUfn4Vsq6g9+jlwMGSmbPeW0MLyCRqB+3eUgQMSTTmzCanWLonqfMTkp4lvDZLsNeXgBUEE/08AEk2lA==, tarball: file:vendor/masadora/masadora-engine-0.1.0.tgz}
+    version: 0.1.0
+
+  '@masadora/react@file:vendor/masadora/masadora-react-0.1.0.tgz':
+    resolution: {integrity: sha512-AcGPt18lda8Qej/qDpu8WKBGMDAPdfR9rtJwoWAUGUl8OBsz4+KaWnwvYDnyJpJj9G0I3WdxFbWP+mj+WqEYGw==, tarball: file:vendor/masadora/masadora-react-0.1.0.tgz}
+    version: 0.1.0
+    peerDependencies:
+      react: ^18.0.0 || ^19.0.0
+      react-dom: ^18.0.0 || ^19.0.0
+
+  '@masadora/storage@file:vendor/masadora/masadora-storage-0.1.0.tgz':
+    resolution: {integrity: sha512-LZBqeo8ID/kwwKdU91eieqKf3XX+vLHq4lg2EzHVLBpQzvJfB1xhF0kr1iK0D/5Aw9lE2FhIFOOcxV9dE7JriQ==, tarball: file:vendor/masadora/masadora-storage-0.1.0.tgz}
+    version: 0.1.0
 
   '@next/env@13.3.4':
     resolution: {integrity: sha512-oTK/wRV2qga86m/4VdrR1+/56UA6U1Qv3sIgowB+bZjahniZLEG5BmmQjfoGv7ZuLXBZ8Eec6hkL9BqJcrEL2g==}
@@ -6846,6 +6883,24 @@ snapshots:
     dependencies:
       '@jridgewell/resolve-uri': 3.1.2
       '@jridgewell/sourcemap-codec': 1.5.5
+
+  '@masadora/core@file:vendor/masadora/masadora-core-0.1.0.tgz': {}
+
+  '@masadora/engine@file:vendor/masadora/masadora-engine-0.1.0.tgz':
+    dependencies:
+      '@masadora/core': file:vendor/masadora/masadora-core-0.1.0.tgz
+
+  '@masadora/react@file:vendor/masadora/masadora-react-0.1.0.tgz(react-dom@18.2.0(react@18.2.0))(react@18.2.0)':
+    dependencies:
+      '@masadora/core': file:vendor/masadora/masadora-core-0.1.0.tgz
+      '@masadora/engine': file:vendor/masadora/masadora-engine-0.1.0.tgz
+      '@masadora/storage': file:vendor/masadora/masadora-storage-0.1.0.tgz
+      react: 18.2.0
+      react-dom: 18.2.0(react@18.2.0)
+
+  '@masadora/storage@file:vendor/masadora/masadora-storage-0.1.0.tgz':
+    dependencies:
+      '@masadora/core': file:vendor/masadora/masadora-core-0.1.0.tgz
 
   '@next/env@13.3.4': {}
 
