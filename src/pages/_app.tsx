@@ -4,6 +4,7 @@ import Script from 'next/script';
 import { appWithTranslation } from 'next-i18next';
 import { ThemeProvider } from 'next-themes';
 
+import { UmamiAnalytics } from '@/components/analytics/UmamiAnalytics';
 import { RuntimeAuthProvider } from '@/components/auth/RuntimeAuth';
 import { QueryProvider } from '@/components/layout/QueryProvider';
 import {
@@ -23,18 +24,13 @@ const loadFeatures = () =>
 
 function AppWithRuntimeMode({ Component, pageProps }: AppProps) {
   const { mode, isReady } = useRuntimeMode();
-  const loadExternalIntegrations =
-    isReady && mode === 'api' && !isStaticSiteBuild;
+  const loadGoogleAnalytics = isReady && mode === 'api' && !isStaticSiteBuild;
 
   return (
     <>
-      {loadExternalIntegrations && (
+      <UmamiAnalytics />
+      {loadGoogleAnalytics && (
         <>
-          <Script
-            strategy='lazyOnload'
-            src='https://umami.ender-wiggin.com/script.js'
-            data-website-id='f2a10fa7-5a6f-4329-9bdf-c239f51b6c52'
-          />
           <Script
             strategy='lazyOnload'
             src='https://www.googletagmanager.com/gtag/js?id=G-49MVJ63XFT'
