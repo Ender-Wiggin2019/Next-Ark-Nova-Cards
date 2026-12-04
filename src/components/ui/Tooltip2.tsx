@@ -1,7 +1,6 @@
 'use client';
 
 import * as TooltipPrimitive from '@radix-ui/react-tooltip';
-import { AnimatePresence, m } from 'framer-motion';
 import * as React from 'react';
 
 import { cn } from '@/lib/utils';
@@ -16,7 +15,7 @@ const TooltipContent = React.forwardRef<
     ref={ref}
     sideOffset={sideOffset}
     className={cn(
-      'z-50 overflow-hidden rounded-md bg-gradient-to-b from-sage-50/50 to-white/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur transition dark:from-sage-900/50 dark:to-sage-950/95 dark:ring-white/10',
+      'z-50 overflow-hidden rounded-md bg-gradient-to-b from-sage-50/50 to-white/95 px-3 py-1.5 text-xs font-medium text-foreground shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur data-[state=delayed-open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=delayed-open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=delayed-open]:zoom-in-95 dark:from-sage-900/50 dark:to-sage-950/95 dark:ring-white/10',
       className,
     )}
     {...props}
@@ -36,28 +35,15 @@ type ElegantTooltipProps = {
   children: React.ReactNode;
   content: React.ReactNode;
 };
-export function ElegantTooltip({ children, content }: ElegantTooltipProps) {
-  const [open, setOpen] = React.useState(false);
 
+export function ElegantTooltip({ children, content }: ElegantTooltipProps) {
   return (
-    <Tooltip.Provider disableHoverableContent delayDuration={0.2}>
-      <Tooltip.Root open={open} onOpenChange={setOpen}>
+    <Tooltip.Provider disableHoverableContent delayDuration={200}>
+      <Tooltip.Root>
         <Tooltip.Trigger asChild>{children}</Tooltip.Trigger>
-        <AnimatePresence>
-          {open && (
-            <Tooltip.Portal forceMount>
-              <Tooltip.Content asChild>
-                <m.div
-                  initial={{ opacity: 0, scale: 0.96 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  exit={{ opacity: 0, scale: 0.95 }}
-                >
-                  {content}
-                </m.div>
-              </Tooltip.Content>
-            </Tooltip.Portal>
-          )}
-        </AnimatePresence>
+        <Tooltip.Portal>
+          <Tooltip.Content>{content}</Tooltip.Content>
+        </Tooltip.Portal>
       </Tooltip.Root>
     </Tooltip.Provider>
   );

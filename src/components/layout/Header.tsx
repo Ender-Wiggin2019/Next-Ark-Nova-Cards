@@ -7,8 +7,7 @@ import {
   UserButton,
   useUser,
 } from '@clerk/nextjs';
-import { AnimatePresence, m } from 'framer-motion';
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/router';
 import React from 'react';
 import LocaleSelector from '@/components/layout/LocaleSelector';
 import { ThemeToggle } from '@/components/layout/ThemeToggle';
@@ -24,28 +23,17 @@ import { NavigationBar } from './NavigationBar';
 
 export function Header() {
   return (
-    <header className='sticky top-0 z-50 h-16 pt-6'>
+    <header className='sticky top-0 z-50 h-16 pt-4 sm:pt-5'>
       <Container className='w-full'>
-        <div className='relative flex gap-4'>
-          <m.div
-            className='flex flex-1'
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{
-              type: 'spring',
-              damping: 30,
-              stiffness: 200,
-            }}
-          />
-          <div className='flex flex-1 justify-end md:justify-center'>
-            <NavigationBar.Mobile className='pointer-events-auto relative z-50 md:hidden' />
-            <NavigationBar.Desktop className='pointer-events-auto relative z-50 hidden md:block' />
+        <div className='relative flex items-center justify-between gap-3'>
+          <div className='hidden flex-1 xl:flex' aria-hidden='true' />
+
+          <div className='flex items-center lg:justify-center'>
+            <NavigationBar.Mobile className='pointer-events-auto relative z-50 lg:hidden' />
+            <NavigationBar.Desktop className='pointer-events-auto relative z-50 hidden lg:block' />
           </div>
-          <m.div
-            className='flex justify-end gap-3 md:flex-1'
-            initial={{ opacity: 0, y: -20, scale: 0.95 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-          >
+
+          <div className='flex items-center justify-end gap-2.5 xl:flex-1'>
             <UserInfo />
             <div className='pointer-events-auto'>
               <ThemeToggle />
@@ -53,7 +41,7 @@ export function Header() {
             <div className='pointer-events-auto'>
               <LocaleSelector />
             </div>
-          </m.div>
+          </div>
         </div>
       </Container>
     </header>
@@ -63,7 +51,7 @@ export function Header() {
 function UserInfo() {
   const [tooltipOpen, setTooltipOpen] = React.useState(false);
   const { user } = useUser();
-  const pathname = usePathname();
+  const { asPath } = useRouter();
 
   const StrategyIcon = React.useMemo(() => {
     const strategy = user?.primaryEmailAddress?.verification.strategy;
@@ -84,14 +72,9 @@ function UserInfo() {
   }, [user?.primaryEmailAddress?.verification.strategy]);
 
   return (
-    <AnimatePresence>
-      <SignedIn key='user-info'>
-        <m.div
-          className='pointer-events-auto relative flex h-10 items-center'
-          initial={{ opacity: 0, x: 25 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 25 }}
-        >
+    <>
+      <SignedIn>
+        <div className='pointer-events-auto relative flex h-10 items-center'>
           <UserButton
             afterSignOutUrl='/'
             appearance={{
@@ -105,47 +88,31 @@ function UserInfo() {
               <StrategyIcon className='h-3 w-3' />
             </span>
           )}
-        </m.div>
+        </div>
       </SignedIn>
-      <SignedOut key='sign-in'>
-        <m.div
-          className='pointer-events-auto'
-          initial={{ opacity: 0, x: 25 }}
-          animate={{ opacity: 1, x: 0 }}
-          exit={{ opacity: 0, x: 25 }}
-        >
+      <SignedOut>
+        <div className='pointer-events-auto'>
           <Tooltip.Provider disableHoverableContent>
             <Tooltip.Root open={tooltipOpen} onOpenChange={setTooltipOpen}>
-              <SignInButton mode='modal' forceRedirectUrl={pathname}>
+              <SignInButton mode='modal' forceRedirectUrl={asPath}>
                 <Tooltip.Trigger asChild>
                   <button
                     type='button'
-                    className='group h-10 rounded-full bg-gradient-to-b from-sage-50/50 to-white/90 px-3 text-sm shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur transition dark:from-sage-900/50 dark:to-sage-950/90 dark:ring-white/10 dark:hover:ring-white/20'
+                    aria-label='Login'
+                    className='group h-10 rounded-full bg-gradient-to-b from-sage-50/50 to-white/90 px-3 text-sm shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur transition hover:ring-sage-900/15 dark:from-sage-900/50 dark:to-sage-950/90 dark:ring-white/10 dark:hover:ring-white/20'
                   >
                     <UserArrowLeftIcon className='h-5 w-5' />
                   </button>
                 </Tooltip.Trigger>
               </SignInButton>
 
-              <AnimatePresence>
-                {tooltipOpen && (
-                  <Tooltip.Portal forceMount>
-                    <Tooltip.Content asChild>
-                      <m.div
-                        initial={{ opacity: 0, scale: 0.96 }}
-                        animate={{ opacity: 1, scale: 1 }}
-                        exit={{ opacity: 0, scale: 0.95 }}
-                      >
-                        Login
-                      </m.div>
-                    </Tooltip.Content>
-                  </Tooltip.Portal>
-                )}
-              </AnimatePresence>
+              <Tooltip.Portal>
+                <Tooltip.Content>Login</Tooltip.Content>
+              </Tooltip.Portal>
             </Tooltip.Root>
           </Tooltip.Provider>
-        </m.div>
+        </div>
       </SignedOut>
-    </AnimatePresence>
+    </>
   );
 }

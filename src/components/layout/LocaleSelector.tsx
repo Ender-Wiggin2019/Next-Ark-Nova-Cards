@@ -53,7 +53,7 @@ const LocaleSelector: React.FC<{
   return (
     <LocaleSelect.Root value={value.value} onValueChange={languageChanged}>
       <LocaleSelect.Trigger
-        className='md:w-30 flex w-fit justify-start space-x-1 border-none font-bold text-foreground transition-colors hover:text-primary-600 dark:hover:text-primary-400'
+        className='flex w-fit shrink-0 whitespace-nowrap justify-start space-x-1 border-none font-bold text-foreground transition-colors hover:text-primary-600 dark:hover:text-primary-400'
         aria-label={t('Placeholder')}
       >
         <LocaleSelect.Value placeholder={t('Placeholder')} />

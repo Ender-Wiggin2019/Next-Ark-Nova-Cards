@@ -1,11 +1,17 @@
 import * as Dialog from '@radix-ui/react-dialog';
-import { m, useMotionTemplate, useMotionValue } from 'framer-motion';
+import { ChevronDown, X } from 'lucide-react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { useRouter } from 'next/router';
 import { useTranslation } from 'next-i18next';
 import React from 'react';
 import { navigationItems } from '@/config/nav';
 import { cn } from '@/lib/utils';
+
+function useIsActive(href: string) {
+  const { pathname } = useRouter();
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 function NavItem({
   href,
@@ -14,13 +20,14 @@ function NavItem({
   href: string;
   children: React.ReactNode;
 }) {
-  const isActive = usePathname() === href;
+  const isActive = useIsActive(href);
   return (
     <li>
       <Link
         href={href}
+        aria-current={isActive ? 'page' : undefined}
         className={cn(
-          'relative block whitespace-nowrap px-3 py-2 transition',
+          'relative block whitespace-nowrap px-3 py-2 transition-colors',
           isActive
             ? 'text-primary-700 dark:text-primary-400'
             : 'hover:text-primary-600 dark:hover:text-primary-400',
@@ -28,7 +35,10 @@ function NavItem({
       >
         {children}
         {isActive && (
-          <span className='absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-primary/0 via-primary/70 to-primary/0' />
+          <span
+            aria-hidden='true'
+            className='absolute inset-x-1 -bottom-px h-px bg-gradient-to-r from-primary/0 via-primary/70 to-primary/0'
+          />
         )}
       </Link>
     </li>
@@ -40,41 +50,39 @@ function Desktop({
   ...props
 }: React.HTMLAttributes<HTMLDivElement>) {
   const { t } = useTranslation('common');
+  const navRef = React.useRef<HTMLElement>(null);
 
-  const mouseX = useMotionValue(0);
-  const mouseY = useMotionValue(0);
-  const radius = useMotionValue(0);
-  const handleMouseMove = React.useCallback(
-    ({ clientX, clientY, currentTarget }: React.MouseEvent) => {
-      const bounds = currentTarget.getBoundingClientRect();
-      mouseX.set(clientX - bounds.left);
-      mouseY.set(clientY - bounds.top);
-      radius.set(Math.sqrt(bounds.width ** 2 + bounds.height ** 2) / 2.5);
+  const handlePointerMove = React.useCallback(
+    ({ clientX, clientY }: React.PointerEvent<HTMLElement>) => {
+      const el = navRef.current;
+      if (!el) return;
+      const bounds = el.getBoundingClientRect();
+      el.style.setProperty('--spot-x', `${clientX - bounds.left}px`);
+      el.style.setProperty('--spot-y', `${clientY - bounds.top}px`);
     },
-    [mouseX, mouseY, radius],
+    [],
   );
-  const background = useMotionTemplate`radial-gradient(${radius}px circle at ${mouseX}px ${mouseY}px, var(--spotlight-color) 0%, transparent 65%)`;
 
   return (
     <nav
-      onMouseMove={handleMouseMove}
+      ref={navRef}
+      onPointerMove={handlePointerMove}
+      aria-label='Primary'
       className={cn(
-        'group relative',
+        'group relative overflow-hidden',
         'rounded-full bg-gradient-to-b from-sage-50/70 to-white/90',
         'shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur-md',
         'dark:from-sage-900/70 dark:to-sage-950/90 dark:ring-sage-100/10',
-        '[--spotlight-color:rgb(236_252_203_/_0.6)] dark:[--spotlight-color:rgb(217_249_157_/_0.07)]',
         className,
       )}
       {...props}
     >
-      <m.div
-        className='pointer-events-none absolute -inset-px rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100'
-        style={{ background }}
+      <div
+        className='nav-spotlight-glow pointer-events-none absolute -inset-px rounded-full opacity-0 transition-opacity duration-500 group-hover:opacity-100'
         aria-hidden='true'
       />
 
-      <ul className='flex bg-transparent px-3 text-sm font-medium text-foreground'>
+      <ul className='relative z-10 flex bg-transparent px-3 text-sm font-medium text-foreground'>
         {navigationItems.map(({ href, text }) => (
           <NavItem key={href} href={href}>
             {t(text)}
@@ -92,10 +100,20 @@ function MobileNavItem({
   href: string;
   children: React.ReactNode;
 }) {
+  const isActive = useIsActive(href);
   return (
     <li>
       <Dialog.Close asChild>
-        <Link href={href} className='block py-2'>
+        <Link
+          href={href}
+          aria-current={isActive ? 'page' : undefined}
+          className={cn(
+            'block py-2 transition-colors',
+            isActive
+              ? 'font-semibold text-primary-700 dark:text-primary-400'
+              : 'hover:text-primary-600 dark:hover:text-primary-400',
+          )}
+        >
           {children}
         </Link>
       </Dialog.Close>
@@ -105,52 +123,35 @@ function MobileNavItem({
 
 function Mobile({ className }: { className?: string }) {
   const { t } = useTranslation('common');
+
   return (
     <Dialog.Root>
       <Dialog.Trigger asChild>
         <button
+          type='button'
           className={cn(
-            'group flex w-28 items-center justify-between rounded-full bg-gradient-to-b from-sage-50/20 to-white/80 px-4 py-2 text-sm font-medium text-foreground shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur-md focus:outline-none focus-visible:ring-2 dark:from-sage-900/30 dark:to-sage-950/80 dark:ring-white/10 dark:hover:ring-white/20 dark:focus-visible:ring-primary/80',
+            'group flex h-10 items-center rounded-full bg-gradient-to-b from-sage-50/50 to-white/90 px-4 text-sm font-medium text-foreground shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur dark:from-sage-900/50 dark:to-sage-950/90 dark:ring-white/10 dark:hover:ring-white/20',
             className,
           )}
         >
           {t('nav.go')}
-          <svg
-            viewBox='0 0 8 6'
-            aria-hidden='true'
-            className='ml-3 h-auto w-2 stroke-sage-500 group-hover:stroke-sage-700 dark:group-hover:stroke-sage-400'
-          >
-            <path
-              d='M1.75 1.75 4 4.25l2.25-2.5'
-              fill='none'
-              strokeWidth='1.5'
-              strokeLinecap='round'
-              strokeLinejoin='round'
-            />
-          </svg>
+          <ChevronDown className='ml-2 h-3.5 w-3.5 text-foreground/60 transition-transform group-data-[state=open]:rotate-180' />
         </button>
       </Dialog.Trigger>
       <Dialog.Portal>
-        <Dialog.Overlay className='fixed inset-0 z-50 bg-sage-800/40 backdrop-blur data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 dark:bg-black/80' />
-        <Dialog.Content className='fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-gradient-to-b from-sage-100/75 to-white p-8 ring-1 ring-sage-900/5 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 dark:from-sage-900/50 dark:to-sage-950 dark:ring-sage-800'>
+        <Dialog.Overlay className='fixed inset-0 z-50 bg-sage-950/40 backdrop-blur-sm data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0' />
+        <Dialog.Content className='fixed inset-x-4 top-8 z-50 origin-top rounded-3xl bg-gradient-to-b from-sage-50/95 to-white p-8 ring-1 ring-sage-900/5 data-[state=open]:animate-in data-[state=closed]:animate-out data-[state=closed]:fade-out-0 data-[state=open]:fade-in-0 data-[state=closed]:zoom-out-95 data-[state=open]:zoom-in-95 dark:from-sage-900/95 dark:to-sage-950 dark:ring-sage-800'>
           <div className='flex flex-row-reverse items-center justify-between'>
-            <Dialog.Close className='-m-1 p-1' aria-label='Close menu'>
-              <svg
-                viewBox='0 0 24 24'
-                aria-hidden='true'
-                className='h-6 w-6 text-sage-500 dark:text-sage-400'
+            <Dialog.Close asChild>
+              <button
+                type='button'
+                aria-label={t('Close')}
+                className='-m-1 p-1 text-foreground/70 hover:text-foreground'
               >
-                <path
-                  d='m17.25 6.75-10.5 10.5M6.75 6.75l10.5 10.5'
-                  fill='none'
-                  stroke='currentColor'
-                  strokeWidth='1.5'
-                  strokeLinecap='round'
-                  strokeLinejoin='round'
-                />
-              </svg>
+                <X className='h-5 w-5' />
+              </button>
             </Dialog.Close>
-            <Dialog.Title className='text-sm font-medium text-sage-600 dark:text-sage-400'>
+            <Dialog.Title className='text-sm font-medium text-muted-foreground'>
               {t('nav.go')}
             </Dialog.Title>
           </div>

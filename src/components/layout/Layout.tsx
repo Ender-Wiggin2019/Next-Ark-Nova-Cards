@@ -1,5 +1,4 @@
-// import { Analytics } from '@vercel/analytics/react';
-import React, { Suspense } from 'react';
+import React from 'react';
 
 import { Header } from '@/components/layout/Header';
 import { QueryProvider } from '@/components/layout/QueryProvider';
@@ -7,27 +6,20 @@ import { QueryProvider } from '@/components/layout/QueryProvider';
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (
     <>
-      <div className="pointer-events-none fixed inset-0 select-none bg-[url('/svg/ark_nova_bg.svg')] bg-top bg-repeat dark:bg-[url('/grid.svg')]" />
-      <span className='pointer-events-none fixed top-0 block h-[800px] w-full select-none bg-[radial-gradient(103.72%_46.58%_at_50%_0%,rgba(76,125,57,0.06)_0%,rgba(0,0,0,0)_100%)] dark:bg-[radial-gradient(103.72%_46.58%_at_50%_0%,rgba(132,204,22,0.06)_0%,rgba(255,255,255,0)_100%)]' />
+      <div className='app-backdrop' aria-hidden='true' />
 
-      <div className='fixed inset-0 flex justify-center sm:px-8'>
-        <div className='flex w-full max-w-7xl lg:px-8'>
-          <div className='w-full bg-sage-50/80 ring-1 ring-primary/30 dark:bg-sage-950/80 dark:ring-sage-700/20' />
+      <div className='relative z-10 flex min-h-screen justify-center sm:px-8'>
+        <div className='app-sheet flex min-h-screen w-full max-w-7xl flex-col text-foreground'>
+          <Header />
+          <QueryProvider>
+            <main className='flex flex-1 flex-col items-center pb-10 pt-4'>
+              <div className='w-full sm:px-8 sm:md:max-w-3xl md:max-w-4xl lg:max-w-4xl xl:max-w-6xl'>
+                {children}
+              </div>
+            </main>
+          </QueryProvider>
         </div>
       </div>
-
-      <Header />
-      <QueryProvider>
-        <div className='relative text-foreground'>
-          <main className='flex flex-col items-center'>
-            <div className='w-full sm:px-8 sm:md:max-w-3xl md:max-w-4xl lg:max-w-4xl xl:max-w-6xl'>
-              {children}
-            </div>
-          </main>
-          <Suspense>{/*<Footer />*/}</Suspense>
-        </div>
-      </QueryProvider>
-      {/*<Analytics />*/}
     </>
   );
 }

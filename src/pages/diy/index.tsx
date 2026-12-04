@@ -143,7 +143,16 @@ export default function Page(
     };
   };
 
-  const debouncedHandleValuesChange = debounce(handleValuesChange, 300);
+  const debouncedHandleValuesChange = React.useMemo(
+    () => debounce(handleValuesChange, 300),
+    [],
+  );
+
+  useEffect(() => {
+    return () => {
+      debouncedHandleValuesChange.cancel();
+    };
+  }, [debouncedHandleValuesChange]);
 
   return (
     <Layout>
@@ -158,10 +167,10 @@ export default function Page(
           </Link>
         </Button>
       </div>
-      <div className='flex flex-col items-center gap-8 px-3 py-8 md:flex-row md:items-start md:justify-center md:gap-12 md:px-6 lg:gap-16'>
-        <div className='mt-6 w-full max-w-full overflow-x-auto py-4 md:sticky md:top-24 md:mt-4'>
-          <div className='mx-auto w-fit origin-top scale-95 sm:scale-110 md:scale-125 xl:scale-150'>
-            <div ref={downloadRef}>
+      <div className='flex flex-col items-center gap-8 px-3 py-8 md:flex-row md:items-start md:justify-center md:gap-10 md:px-6 lg:gap-14'>
+        <div className='flex w-full flex-col items-center md:sticky md:top-24 md:w-auto md:shrink-0'>
+          <div className='diy-card-stage flex items-center justify-center rounded-2xl bg-card/60 p-4 shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur-sm dark:ring-white/10 sm:p-5'>
+            <div ref={downloadRef} className='relative inline-block'>
               <BaseAnimalCard animal={valuesToAnimalCard(diyAnimalCard)} />
             </div>
           </div>

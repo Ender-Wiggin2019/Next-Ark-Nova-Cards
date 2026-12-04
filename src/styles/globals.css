@@ -144,6 +144,105 @@ html.dark {
   clip-path: polygon(50% 0%, 90% 20%, 90% 80%, 50% 100%, 10% 80%, 10% 20%);
 }
 
+/* Signature Ark Nova backdrop: lush botanical green gradient + seamless multi-scale hex lattice.
+   GPU-composited fixed layer with contain:strict and zero full-viewport blur for 60fps scroll. */
+.app-backdrop {
+  @apply pointer-events-none fixed inset-0 z-0 select-none;
+  contain: strict;
+  background-color: #b4dc94;
+  background-image:
+    radial-gradient(
+      76% 48% at 50% -6%,
+      rgba(244, 253, 232, 0.48) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      90% 54% at 50% 106%,
+      rgba(56, 102, 39, 0.16) 0%,
+      transparent 68%
+    ),
+    linear-gradient(158deg, #cde9b2 0%, #b5dd94 36%, #a3d381 70%, #8fc56e 100%);
+}
+
+.dark .app-backdrop {
+  background-color: #0c1811;
+  background-image:
+    radial-gradient(
+      72% 46% at 50% -6%,
+      rgba(132, 204, 22, 0.12) 0%,
+      transparent 74%
+    ),
+    radial-gradient(
+      90% 55% at 50% 105%,
+      rgba(3, 10, 6, 0.45) 0%,
+      transparent 68%
+    ),
+    linear-gradient(158deg, #112217 0%, #0d1a12 42%, #0a140e 78%, #07100a 100%);
+}
+
+.app-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("/svg/ark_nova_hex_light.svg");
+  background-position: top center;
+  background-repeat: repeat;
+  background-size: 540px 623.54px;
+}
+
+.dark .app-backdrop::before {
+  background-image: url("/svg/ark_nova_hex_dark.svg");
+}
+
+/* Signature centered light reading column framed by the green hex backdrop. */
+.app-sheet {
+  background-color: rgba(251, 253, 248, 0.89);
+  box-shadow:
+    0 0 0 1px rgba(76, 125, 57, 0.22),
+    0 0 48px -12px rgba(38, 68, 28, 0.2);
+}
+
+.dark .app-sheet {
+  background-color: rgba(17, 22, 19, 0.9);
+  box-shadow:
+    0 0 0 1px rgba(171, 200, 147, 0.14),
+    0 0 56px -10px rgba(0, 0, 0, 0.65);
+}
+
+/* Pure-CSS pointer-tracking radial spotlight for the floating glass navigation pill. */
+.nav-spotlight-glow {
+  background: radial-gradient(
+    140px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(236 252 203 / 0.65) 0%,
+    transparent 68%
+  );
+}
+
+.dark .nav-spotlight-glow {
+  background: radial-gradient(
+    140px circle at var(--spot-x, 50%) var(--spot-y, 50%),
+    rgb(217 249 157 / 0.11) 0%,
+    transparent 68%
+  );
+}
+
+/* Native card scaling for Card Maker (/diy) so layout bounds match rendered card with zero clipping. */
+.diy-card-stage {
+  --arkNovaZooCardScale: 0.76;
+}
+
+@media (min-width: 640px) {
+  .diy-card-stage {
+    --arkNovaZooCardScale: 0.9;
+  }
+}
+
+@media (min-width: 1024px) {
+  .diy-card-stage {
+    --arkNovaZooCardScale: 1;
+  }
+}
+
 .preview {
   @apply z-10 duration-500 lg:hover:z-[99999] lg:hover:scale-[200%];
 }

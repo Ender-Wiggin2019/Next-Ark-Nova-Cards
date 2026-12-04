@@ -10,7 +10,11 @@ const nextConfig = {
   },
 
   reactStrictMode: true,
+  poweredByHeader: false,
   images: {
+    // AVIF first: map boards and other large JPEGs shrink ~30–50% vs WebP.
+    formats: ['image/avif', 'image/webp'],
+    minimumCacheTTL: 60 * 60 * 24 * 7,
     remotePatterns: [
       {
         protocol: 'https',

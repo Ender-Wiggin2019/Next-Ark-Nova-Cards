@@ -6,6 +6,7 @@ import { serverSideTranslations } from 'next-i18next/serverSideTranslations';
 import { useEffect, useState } from 'react';
 
 import { SortButton } from '@/components/buttons/SortButton';
+import { CardFontPreload } from '@/components/CardFontPreload';
 import { AnimalCardList } from '@/components/cards/animal_cards/AnimalCardList';
 import { SponsorCardList } from '@/components/cards/sponsor_cards/SponsorCardList';
 import { CardSourceFilter } from '@/components/filters/CardSourceFilter';
@@ -90,6 +91,7 @@ export default function HomePage(
   return (
     <Layout>
       <Seo />
+      <CardFontPreload />
 
       {includeFanMade && <FanModeBanner />}
 

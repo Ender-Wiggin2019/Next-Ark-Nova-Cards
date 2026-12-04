@@ -1,4 +1,3 @@
-import { m, type Variants } from 'framer-motion';
 import { ChevronDown } from 'lucide-react';
 import { useTranslation } from 'next-i18next';
 import React, { useEffect, useState } from 'react';
@@ -17,15 +16,6 @@ type RequirementFilterProps = {
   reset: boolean;
 };
 
-const itemVariants: Variants = {
-  open: {
-    opacity: 1,
-    x: 0,
-    transition: { type: 'spring', stiffness: 300, damping: 24 },
-  },
-  closed: { opacity: 0, x: -100, transition: { duration: 0.2 } },
-};
-
 export const RequirementFilter: React.FC<RequirementFilterProps> = ({
   onFilterChange,
   reset,
@@ -33,15 +23,12 @@ export const RequirementFilter: React.FC<RequirementFilterProps> = ({
   const { t } = useTranslation('common');
   const [selectedTags, setSelectedTags] = useState<Tag[]>([]);
   const [isOpen, setIsOpen] = useState(false);
-  // console.log(selectedTags);
 
   const toggleTag = (tag: Tag) => {
     setSelectedTags((prev) =>
       prev.includes(tag) ? prev.filter((t) => t !== tag) : [...prev, tag],
     );
   };
-
-  // logic: and, or
 
   useEffect(() => {
     onFilterChange(selectedTags);
@@ -54,85 +41,59 @@ export const RequirementFilter: React.FC<RequirementFilterProps> = ({
   }, [reset]);
 
   return (
-    <m.nav
-      initial={false}
-      animate={isOpen ? 'open' : 'closed'}
-      className='menu'
-      style={{ overflow: 'hidden' }} // 这里添加 overflow: hidden
-    >
-      <m.button
-        className='group mt-1 flex w-40 items-center justify-between gap-2 rounded-full bg-gradient-to-b from-sage-50/20 to-white/80 px-4 py-2 text-sm font-medium text-foreground shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur-md dark:from-sage-900/30 dark:to-sage-950/80 dark:ring-white/10 dark:hover:ring-white/20'
-        whileTap={{ scale: 0.95 }}
-        onClick={() => setIsOpen(!isOpen)}
+    <nav className='menu'>
+      <button
+        type='button'
+        aria-expanded={isOpen}
+        className='group mt-1 flex w-40 items-center justify-between gap-2 rounded-full bg-gradient-to-b from-sage-50/20 to-white/80 px-4 py-2 text-sm font-medium text-foreground shadow-lg shadow-sage-800/5 ring-1 ring-sage-900/5 backdrop-blur-md transition active:scale-95 dark:from-sage-900/30 dark:to-sage-950/80 dark:ring-white/10 dark:hover:ring-white/20'
+        onClick={() => setIsOpen((prev) => !prev)}
       >
-        {t('Requirements')}
-        <m.div
-          variants={{
-            open: { rotate: 180 },
-            closed: { rotate: 0 },
-          }}
-          transition={{ duration: 0.2 }}
-          style={{ originY: 0.55 }}
-        >
-          <ChevronDown className='h-4 w-4 opacity-50' />
-        </m.div>
-      </m.button>
-      <m.ul
-        className='flex flex-wrap'
-        variants={{
-          open: {
-            clipPath: 'inset(0% 0% 0% 0% round 10px)',
-            maxHeight: 520, // expand size
-            transition: {
-              type: 'spring',
-              bounce: 0,
-              duration: 0.2,
-              delayChildren: 0.1,
-              staggerChildren: 0.05,
-            },
-          },
-          closed: {
-            clipPath: 'inset(0% 50% 100% 50% round 10px)',
-            maxHeight: 15, // collapse size
-            transition: {
-              type: 'spring',
-              bounce: 0,
-              duration: 0.2,
-            },
-          },
-        }}
-        style={{ pointerEvents: isOpen ? 'auto' : 'none' }}
+        <span>{t('Requirements')}</span>
+        <ChevronDown
+          className={cn(
+            'h-4 w-4 opacity-50 transition-transform duration-200',
+            isOpen && 'rotate-180',
+          )}
+        />
+      </button>
+      <div
+        className={cn(
+          'grid transition-[grid-template-rows,opacity,margin] duration-200 ease-out',
+          isOpen
+            ? 'mt-2 grid-rows-[1fr] opacity-100'
+            : 'pointer-events-none mt-0 grid-rows-[0fr] opacity-0',
+        )}
       >
-        {Object.values(AnimalTag).map((tag, index) => (
-          <m.li variants={itemVariants} key={index}>
-            <TagButton
-              tag={tag}
-              onClick={() => toggleTag(tag)}
-              selected={selectedTags.includes(tag)}
-            />
-          </m.li>
-        ))}
-
-        {/*<LogicButton logic={} selected={} />*/}
-        {Object.values(ContinentTag).map((tag, index) => (
-          <m.li variants={itemVariants} key={index}>
-            <TagButton
-              tag={tag}
-              onClick={() => toggleTag(tag)}
-              selected={selectedTags.includes(tag)}
-            />
-          </m.li>
-        ))}
-        {otherTagRequirements.map((tag, index) => (
-          <m.li variants={itemVariants} key={index}>
-            <TagButton
-              tag={tag}
-              onClick={() => toggleTag(tag)}
-              selected={selectedTags.includes(tag)}
-            />
-          </m.li>
-        ))}
-      </m.ul>
-    </m.nav>
+        <ul className='flex flex-wrap overflow-hidden'>
+          {Object.values(AnimalTag).map((tag, index) => (
+            <li key={index}>
+              <TagButton
+                tag={tag}
+                onClick={() => toggleTag(tag)}
+                selected={selectedTags.includes(tag)}
+              />
+            </li>
+          ))}
+          {Object.values(ContinentTag).map((tag, index) => (
+            <li key={index}>
+              <TagButton
+                tag={tag}
+                onClick={() => toggleTag(tag)}
+                selected={selectedTags.includes(tag)}
+              />
+            </li>
+          ))}
+          {otherTagRequirements.map((tag, index) => (
+            <li key={index}>
+              <TagButton
+                tag={tag}
+                onClick={() => toggleTag(tag)}
+                selected={selectedTags.includes(tag)}
+              />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </nav>
   );
 };

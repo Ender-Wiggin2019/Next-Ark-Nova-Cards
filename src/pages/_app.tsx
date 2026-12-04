@@ -1,6 +1,6 @@
 import { ClerkProvider } from '@clerk/nextjs';
-import { LazyMotion } from 'framer-motion';
 import { AppProps } from 'next/app';
+import dynamic from 'next/dynamic';
 import Script from 'next/script';
 import { appWithTranslation } from 'next-i18next';
 import { ThemeProvider } from 'next-themes';
@@ -10,8 +10,11 @@ import '@/styles/arknova.css';
 import '@/styles/odometer.css';
 import '@/styles/clerk.css';
 
-const loadFeatures = () =>
-  import('@/lib/framer-features').then((res) => res.default);
+// Mount Sonner client-side so toasts hydrate properly without bloating the initial bundle.
+const Toaster = dynamic(
+  () => import('@/components/ui/sonner').then((mod) => mod.Toaster),
+  { ssr: false },
+);
 
 function MyApp({ Component, pageProps }: AppProps) {
   return (
@@ -39,13 +42,17 @@ function MyApp({ Component, pageProps }: AppProps) {
         `,
         }}
       />
-      <LazyMotion features={loadFeatures}>
-        <ThemeProvider attribute='class' defaultTheme='light' enableSystem>
-          <ClerkProvider {...pageProps}>
-            <Component {...pageProps} />
-          </ClerkProvider>
-        </ThemeProvider>
-      </LazyMotion>
+      <ThemeProvider
+        attribute='class'
+        defaultTheme='light'
+        enableSystem
+        disableTransitionOnChange
+      >
+        <ClerkProvider {...pageProps}>
+          <Component {...pageProps} />
+        </ClerkProvider>
+        <Toaster />
+      </ThemeProvider>
     </>
   );
 }
